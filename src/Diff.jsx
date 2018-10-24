@@ -1,19 +1,16 @@
-import { addUnit, parseSize } from './units';
+const SizeDiff = ({ unit, value, newValue }) => {
+  const parsedSize = parseFloat(value);
 
-const Diff = ({ size, newSize }) => {
-  const parsedSize = parseSize(size);
-
-  const format = (num) => {
-    const [diffValue, diffUnit] = addUnit(num);
+  const format = (diffValue) => {
     const roundedValue = diffValue.toFixed(2) * 1; // Remove insignificant trailing zeros
-    return `${roundedValue}&nbsp;${diffUnit}`;
+    return `${roundedValue}&nbsp;${unit}`;
   };
 
-  if (!newSize) {
+  if (!newValue) {
     return format(parsedSize);
   }
 
-  const parsedNewSize = parseSize(newSize);
+  const parsedNewSize = parseFloat(newValue);
 
   const diff = parsedNewSize - parsedSize;
   const diffPercent = ((parsedNewSize / parsedSize) * 100) - 100;
@@ -37,4 +34,4 @@ const Diff = ({ size, newSize }) => {
   })`;
 };
 
-export default Diff;
+export default SizeDiff;
